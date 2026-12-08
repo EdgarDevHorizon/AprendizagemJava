@@ -5,32 +5,39 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name = "Meteflix")
+@Table(name = "filmes")
 public class Filme {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
-    @NotBlank(message = "O titulo do filme eh obrigatorio")
+    @NotBlank(message = "O título do filme é obrigatório")
     private String titulo;
 
-    @NotBlank(message = "O diretor do filme eh obrigatorio")
+    @NotBlank(message = "O diretor do filme é obrigatório")
     private String diretor;
 
-    @NotNull(message = "O ano de lancamento do filme eh obrigatorio")
-    @Min(value = 1895, message = "O ano de lancamento do filme deve ser maior ou igual a 1895")
+    @NotNull(message = "O ano de lançamento do filme é obrigatório")
+    @Min(value = 1895, message = "O ano de lançamento deve ser maior ou igual a 1895")
     private Integer anoLancamento;
 
-    @NotBlank(message = "O genero do filme eh obrigatorio")
+    @NotBlank(message = "O gênero do filme é obrigatório")
     private String genero;
 
-    public Double nota = 0.0;
+    @DecimalMin(value = "0.0", message = "A nota deve ser no mínimo 0")
+    @DecimalMax(value = "10.0", message = "A nota deve ser no máximo 10")
+    private Double nota = 0.0;
+
+    public Filme() {
+    }
 
     public Filme(String titulo, String diretor, Integer anoLancamento, String genero) {
         this.titulo = titulo;
@@ -39,7 +46,7 @@ public class Filme {
         this.genero = genero;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
@@ -82,6 +89,4 @@ public class Filme {
     public void setNota(Double nota) {
         this.nota = nota;
     }
-
-    public Filme() {}
 }
